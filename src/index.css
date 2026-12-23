@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-prose: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    letter-spacing: 0.004em;
+  }
+
+  h1, h2, .font-display-grotesk {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-editorial-serif {
+    font-family: var(--font-serif-prose);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layered architectural canvas: subtle ambient tonal depth + faint Swiss column hairlines */
+.editorial-canvas {
+  position: relative;
+  background-color: #f4f1ea;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(200, 62, 37, 0.045), transparent 65%),
+    radial-gradient(ellipse 70% 45% at 85% 18%, rgba(17, 18, 17, 0.035), transparent 70%);
+}
+
+.dark .editorial-canvas {
+  background-color: #101110;
+  background-image:
+    radial-gradient(ellipse 85% 48% at 18% 0%, rgba(224, 79, 51, 0.075), transparent 62%),
+    radial-gradient(ellipse 72% 42% at 88% 14%, rgba(242, 239, 233, 0.055), transparent 68%),
+    radial-gradient(ellipse 65% 40% at 50% 62%, rgba(44, 48, 45, 0.35), transparent 72%),
+    linear-gradient(180deg, #141513 0%, #0f100f 48%, #131412 100%);
+}
+
+/* Subtle tactile cotton-paper grain overlay (non-interactive, print-hidden) */
+.paper-grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+.dark .paper-grain-overlay {
+  opacity: 0.052;
+  mix-blend-mode: overlay;
+}
+
+/* Faint full-height editorial column guides aligned inside max-w-6xl */
+.column-guides {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.column-guides-inner {
+  width: 100%;
+  max-width: 72rem;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-left: 1px solid rgba(17, 18, 17, 0.04);
+  border-right: 1px solid rgba(17, 18, 17, 0.04);
+}
+
+.column-guides-inner > span {
+  border-right: 1px solid rgba(17, 18, 17, 0.03);
+}
+
+.column-guides-inner > span:last-child {
+  border-right: none;
+}
+
+.dark .column-guides-inner {
+  border-left-color: rgba(242, 239, 233, 0.045);
+  border-right-color: rgba(242, 239, 233, 0.045);
+}
+
+.dark .column-guides-inner > span {
+  border-right-color: rgba(242, 239, 233, 0.03);
+}
+
+/* Smooth drawer & reveal motion */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Print Stylesheet: Only prints the dedicated A4 resume container */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 10pt !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .editorial-canvas {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  body.printing-resume .no-print,
+  body.printing-resume #app-main-shell {
+    display: none !important;
+  }
+
+  body.printing-resume #print-resume-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
