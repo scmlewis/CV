@@ -83,13 +83,12 @@ export const DEFAULT_CV_DATA: CVData = {
       dateLabel: 'Nov 2026 – Present',
       location: 'Hong Kong',
       summary:
-        'Lead enterprise-wide customer experience integration and measurement, turning feedback, complaints, and operational data into strategic priorities and tracked improvement initiatives.',
+        'Lead enterprise-wide CX integration and measurement, turning customer feedback and operational data into strategic improvement initiatives.',
       highlights: [
-        'Drive the integration of customer feedback, survey insights, complaints, and operational data to establish a holistic understanding of customer experience across touchpoints.',
-        'Translate customer insights into strategic priorities and actionable recommendations, supporting enterprise-wide customer experience transformation initiatives.',
-        'Leverage NPS, CSAT, customer sentiment, and other CX metrics to identify emerging customer needs, recurring pain points, and opportunities for experience enhancement.',
-        'Strengthen CX measurement frameworks, KPI governance, and performance monitoring to track customer outcomes and drive continuous improvement.',
-        'Partner with business and operational stakeholders to convert customer insights into targeted improvement initiatives, establish accountability, and measure progress.',
+        'Integrate customer feedback, surveys, complaints, and operational data across touchpoints.',
+        'Translate customer insights into strategic priorities and CX transformation recommendations.',
+        'Use NPS, CSAT, and sentiment metrics to identify emerging needs and recurring pain points.',
+        'Strengthen CX KPI governance and partner with stakeholders to track improvement outcomes.',
       ],
       sectors: ['Telecom', 'Customer Experience'],
       lenses: ['insights', 'analytics'],
