@@ -1,7 +1,9 @@
 import type { CVData, RoleLensOption } from '../types/cv';
+import heroEditorialDesk from '../assets/images/hero_editorial_desk_1798028589368.jpg';
+import hongKongArchitecture from '../assets/images/hong_kong_architecture_1798028586996.jpg';
 
-export const HERO_IMAGE_PATH = '/src/assets/images/hero_editorial_desk_1798028589368.jpg';
-export const ARCHITECTURE_IMAGE_PATH = '/src/assets/images/hong_kong_architecture_1798028586996.jpg';
+export const HERO_IMAGE_PATH = heroEditorialDesk;
+export const ARCHITECTURE_IMAGE_PATH = hongKongArchitecture;
 
 export const ROLE_LENSES: RoleLensOption[] = [
   {
