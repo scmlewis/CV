@@ -8,9 +8,7 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Moon,
   Printer,
-  Sun,
   Target,
 } from 'lucide-react';
 import type { ProfileData } from '../types/cv';
@@ -23,8 +21,6 @@ interface HeroSectionProps {
   onExportMarkdown: () => void;
   onCopyEmail: () => void;
   emailCopied: boolean;
-  isDark: boolean;
-  onToggleTheme: () => void;
 }
 
 export function HeroSection({
@@ -34,8 +30,6 @@ export function HeroSection({
   onExportMarkdown,
   onCopyEmail,
   emailCopied,
-  isDark,
-  onToggleTheme,
 }: HeroSectionProps) {
   const [imageError, setImageError] = useState(false);
   const displayImage = profile.avatarDataUrl || HERO_IMAGE_PATH;
@@ -55,15 +49,6 @@ export function HeroSection({
               ) : null}
             </span>
           </span>
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-6 w-6 items-center justify-center text-[#5B564D] dark:text-[#A39E93] hover:text-[#C83E25] dark:hover:text-[#E04F33] cursor-pointer transition-colors"
-          >
-            {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-          </button>
         </div>
       </div>
 

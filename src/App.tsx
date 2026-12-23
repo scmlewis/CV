@@ -17,17 +17,12 @@ import { ContactFooter, AboutSection, CertificationsSection, EducationSection, S
 import { PrintResumeModal } from './components/PrintResumeModal';
 
 const LEGACY_STORAGE_KEY = 'lewis-cv-data-v1';
-const THEME_KEY = 'lewis-cv-theme';
 
 export default function App() {
   const cvData = DEFAULT_CV_DATA;
   const [printOpen, setPrintOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof document === 'undefined') return true;
-    return document.documentElement.classList.contains('dark');
-  });
 
   // Clear legacy browser-saved CV drafts so placeholder entries never reappear
   useEffect(() => {
@@ -37,19 +32,6 @@ export default function App() {
       // Ignore storage errors
     }
   }, []);
-
-  const toggleTheme = () => {
-    setIsDark((prev) => {
-      const next = !prev;
-      document.documentElement.classList.toggle('dark', next);
-      try {
-        localStorage.setItem(THEME_KEY, next ? 'dark' : 'light');
-      } catch {
-        // Ignore storage errors
-      }
-      return next;
-    });
-  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -160,8 +142,6 @@ export default function App() {
             onExportMarkdown={handleExportMarkdown}
             onCopyEmail={handleCopyEmail}
             emailCopied={emailCopied}
-            isDark={isDark}
-            onToggleTheme={toggleTheme}
           />
 
           {cvData.sections

@@ -11,6 +11,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: #101110;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -156,6 +158,7 @@
 
 @media print {
   html, body {
+    color-scheme: light;
     background: #ffffff !important;
     color: #0f172a !important;
     margin: 0 !important;
