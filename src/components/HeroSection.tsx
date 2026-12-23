@@ -1,15 +1,12 @@
 import { useState } from 'react';
 import {
   ArrowUpRight,
-  Building2,
   Check,
   Download,
   Github,
   Linkedin,
   Mail,
-  MapPin,
   Printer,
-  Target,
 } from 'lucide-react';
 import type { ProfileData } from '../types/cv';
 import { HERO_IMAGE_PATH } from '../data/defaultCv';
@@ -40,8 +37,8 @@ export function HeroSection({
       <div className="flex items-center justify-between gap-3 pb-2.5 md:pb-3 border-b border-[#111211] dark:border-[#F2EFE9]/80 text-[11px] sm:text-xs font-mono text-[#5B564D] dark:text-[#A39E93] tabular-nums">
         <span className="truncate">{profile.eyebrow}</span>
         <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
-          <span className="inline-flex items-center gap-1">
-            <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#C83E25] dark:text-[#E04F33] shrink-0" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#E04F33] shrink-0" aria-hidden="true" />
             <span>
               {profile.location}
               {profile.availability ? (
@@ -64,9 +61,8 @@ export function HeroSection({
         {/* Column 1: Core Focus */}
         <div className="lg:col-span-3 py-5 md:py-7 lg:pr-7 lg:border-r border-b lg:border-b-0 border-[#111211]/15 dark:border-[#F2EFE9]/12 flex flex-col justify-between gap-5 md:gap-6">
           <div className="space-y-2.5 md:space-y-3">
-            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#C83E25] dark:text-[#E04F33]">
-              <Target className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Core Focus</span>
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] font-medium text-[#E04F33]">
+              Core Focus
             </p>
             <ul className="grid grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-1.5 text-[13px] sm:text-sm font-semibold tracking-[-0.01em] text-[#111211] dark:text-[#F2EFE9]">
               {profile.disciplines.map((d) => (
@@ -162,40 +158,45 @@ export function HeroSection({
 
         {/* Column 3: Monochrome Visual Frame */}
         <div className="lg:col-span-4 py-5 md:py-7 lg:pl-7 flex flex-col">
-          <div className="relative flex-1 min-h-[190px] sm:min-h-[240px] lg:min-h-0 overflow-hidden bg-[#1D1E1B]">
-            {!imageError ? (
-              <img
-                src={displayImage}
-                alt={
-                  profile.avatarDataUrl
-                    ? `${profile.name} portrait`
-                    : 'Executive desk overlooking Hong Kong financial district'
-                }
-                referrerPolicy="no-referrer"
-                onError={() => setImageError(true)}
-                className={`h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03] ${
-                  profile.avatarDataUrl
-                    ? 'object-top'
-                    : 'object-center grayscale contrast-[1.12] brightness-[0.88]'
-                }`}
-              />
-            ) : (
-              <div className="flex h-full min-h-[240px] items-end bg-[#1B1C19] p-6">
-                <p className="font-mono text-xs text-[#A39E93] tabular-nums">
-                  {profile.location}
-                </p>
-              </div>
-            )}
-          </div>
+          <figure className="flex flex-1 flex-col">
+            <div className="relative flex-1 min-h-[190px] sm:min-h-[240px] lg:min-h-0 overflow-hidden bg-[#1D1E1B] border border-[#F2EFE9]/12">
+              {!imageError ? (
+                <img
+                  src={displayImage}
+                  alt={
+                    profile.avatarDataUrl
+                      ? `${profile.name} portrait`
+                      : 'Executive desk overlooking Hong Kong financial district'
+                  }
+                  referrerPolicy="no-referrer"
+                  onError={() => setImageError(true)}
+                  className={`h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03] ${
+                    profile.avatarDataUrl
+                      ? 'object-top'
+                      : 'object-center grayscale contrast-[1.12] brightness-[0.88]'
+                  }`}
+                />
+              ) : (
+                <div className="flex h-full min-h-[240px] items-end bg-[#1B1C19] p-6">
+                  <p className="font-mono text-xs text-[#A39E93] tabular-nums">
+                    {profile.location}
+                  </p>
+                </div>
+              )}
+            </div>
+            <figcaption className="mt-2 flex items-center justify-between font-mono text-[10px] tracking-[0.06em] uppercase text-[#787368] tabular-nums">
+              <span>{profile.location}</span>
+              <span>22.3° N · 114.2° E</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
 
       {/* Grounded Employer Track-Record Line */}
       {companies.length > 0 && (
         <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6 py-4 border-b border-[#111211]/15 dark:border-[#F2EFE9]/12">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#6E6A61] dark:text-[#8C877C] whitespace-nowrap shrink-0">
-            <Building2 className="h-3.5 w-3.5 text-[#C83E25] dark:text-[#E04F33]" aria-hidden="true" />
-            <span>Experience across</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.06em] font-medium text-[#8C877C] whitespace-nowrap shrink-0">
+            Experience across
           </span>
           <p className="text-xs sm:text-[13px] font-semibold tracking-[-0.01em] text-[#2A2926] dark:text-[#D5D0C6] leading-relaxed">
             {companies.join('  ·  ')}

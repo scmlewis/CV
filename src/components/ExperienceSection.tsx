@@ -1,13 +1,8 @@
 import { useMemo, useState } from 'react';
 import {
-  Briefcase,
-  Building2,
-  Calendar,
   LayoutGrid,
   List,
-  MapPin,
   SlidersHorizontal,
-  TrendingUp,
 } from 'lucide-react';
 import type { ExperienceItem, ExperienceViewMode } from '../types/cv';
 import { parseMonthValue } from '../utils/cvHelpers';
@@ -58,9 +53,8 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
       className="pt-6 md:pt-10 pb-12 md:pb-14 scroll-mt-[var(--site-header-h,57px)]"
     >
       <StickySectionHeader
-        kicker="01. Work History"
+        kicker="02. Work History"
         title="Professional Experience"
-        icon={Briefcase}
         tone="base"
         rightSlot={
           <div
@@ -109,30 +103,27 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 md:gap-8 items-start">
                     {/* Left Year Anchor & Dates (compact horizontal row on mobile) */}
                     <div className="md:col-span-3 flex flex-wrap md:flex-col items-baseline md:items-start justify-between gap-x-4 gap-y-1 md:space-y-1.5">
-                      <p className="hidden md:block font-display-grotesk text-4xl md:text-5xl font-bold leading-none tracking-[-0.04em] text-[#111211]/22 dark:text-[#F2EFE9]/20 tabular-nums">
+                      <p className="hidden md:block font-display-grotesk text-4xl md:text-5xl font-bold leading-none tracking-[-0.04em] text-[#F2EFE9]/20 tabular-nums">
                         {startYear}
                       </p>
-                      <p className="inline-flex items-center gap-1.5 font-mono text-[11.5px] md:text-xs text-[#4A4741] dark:text-[#B2ADA2] tabular-nums">
-                        <Calendar className="h-3 w-3 text-[#C83E25] dark:text-[#E04F33] shrink-0" aria-hidden="true" />
-                        <span>{item.dateLabel}</span>
+                      <p className="font-mono text-[11.5px] md:text-xs text-[#B2ADA2] tabular-nums">
+                        {item.dateLabel}
                       </p>
-                      <p className="inline-flex items-center gap-1 text-[11.5px] md:text-xs text-[#6E6A61] dark:text-[#8C877C]">
-                        <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        <span>{item.location}</span>
+                      <p className="text-[11.5px] md:text-xs text-[#8C877C]">
+                        {item.location}
                       </p>
                     </div>
 
                     {/* Role Details & Outcomes */}
                     <div className="md:col-span-7">
                       <div>
-                        <h3 className="flex items-center gap-2 font-display-grotesk text-xl sm:text-2xl md:text-[26px] font-bold tracking-[-0.03em] text-[#111211] dark:text-[#F2EFE9] leading-tight">
-                          <Building2 className="h-4 w-4 md:h-[18px] md:w-[18px] text-[#8C877C] dark:text-[#787368] shrink-0" aria-hidden="true" />
-                          <span>{item.company}</span>
+                        <h3 className="font-display-grotesk text-xl sm:text-2xl md:text-[26px] font-bold tracking-[-0.03em] text-[#F2EFE9] leading-tight">
+                          {item.company}
                         </h3>
-                        <p className="mt-1 text-[13.5px] md:text-sm font-semibold text-[#C83E25] dark:text-[#E04F33]">
+                        <p className="mt-1 text-[13.5px] md:text-sm font-semibold text-[#E04F33]">
                           {item.title}
                         </p>
-                        <p className="mt-1 font-mono text-[10.5px] md:text-[11px] text-[#6E6A61] dark:text-[#8C877C]">
+                        <p className="mt-1 font-mono text-[10.5px] md:text-[11px] text-[#8C877C]">
                           {item.sectors.join(' · ')}
                         </p>
                       </div>
@@ -163,13 +154,22 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
 
                     {/* Right Key Figure Callout */}
                     {item.keyMetric ? (
-                      <div className="md:col-span-2 flex md:block items-baseline gap-2.5 pt-3 md:pt-1 mt-1 md:mt-0 border-t md:border-t-0 border-[#111211]/10 dark:border-[#F2EFE9]/10 md:text-right">
-                        <p className="inline-flex md:justify-end items-center gap-1.5 font-display-grotesk text-xl md:text-3xl font-bold tracking-[-0.03em] text-[#111211] dark:text-[#F2EFE9] tabular-nums">
-                          <TrendingUp className="h-3.5 w-3.5 md:h-4 md:w-4 text-[#C83E25] dark:text-[#E04F33] shrink-0" aria-hidden="true" />
-                          <span>{item.keyMetric.value}</span>
+                      <div className="md:col-span-2 flex md:block items-baseline gap-2.5 pt-3 md:pt-1 mt-1 md:mt-0 border-t md:border-t-0 border-[#F2EFE9]/10 md:text-right">
+                        <p className="font-display-grotesk text-xl md:text-3xl font-bold tracking-[-0.03em] text-[#F2EFE9] tabular-nums">
+                          {item.keyMetric.value}
                         </p>
-                        <p className="md:mt-1 text-[11px] leading-snug text-[#6E6A61] dark:text-[#8C877C]">
+                        <p className="md:mt-1 text-[11px] leading-snug text-[#8C877C]">
                           {item.keyMetric.label}
+                        </p>
+                      </div>
+                    ) : item.endDate === 'present' ? (
+                      <div className="md:col-span-2 flex md:flex-col md:items-end items-center gap-2 pt-3 md:pt-1.5 mt-1 md:mt-0 border-t md:border-t-0 border-[#F2EFE9]/10 md:text-right">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] font-medium text-[#E04F33]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#E04F33] shrink-0" aria-hidden="true" />
+                          <span>Current</span>
+                        </span>
+                        <p className="text-[11px] leading-snug text-[#8C877C]">
+                          Enterprise CX
                         </p>
                       </div>
                     ) : (
@@ -190,34 +190,32 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#6E6A61] dark:text-[#8C877C] tabular-nums">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-3 w-3 text-[#C83E25] dark:text-[#E04F33]" aria-hidden="true" />
-                      <span>{item.dateLabel}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="h-3 w-3" aria-hidden="true" />
-                      <span>{item.location}</span>
-                    </span>
+                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#8C877C] tabular-nums">
+                    <span>{item.dateLabel}</span>
+                    <span>{item.location}</span>
                   </div>
-                  <h3 className="mt-2 flex items-center gap-1.5 font-display-grotesk text-lg sm:text-xl font-bold tracking-[-0.025em] text-[#111211] dark:text-[#F2EFE9]">
-                    <Building2 className="h-4 w-4 text-[#8C877C] dark:text-[#787368] shrink-0" aria-hidden="true" />
-                    <span>{item.company}</span>
+                  <h3 className="mt-2 font-display-grotesk text-lg sm:text-xl font-bold tracking-[-0.025em] text-[#F2EFE9]">
+                    {item.company}
                   </h3>
-                  <p className="text-xs font-semibold text-[#C83E25] dark:text-[#E04F33]">
+                  <p className="text-xs font-semibold text-[#E04F33]">
                     {item.title}
                   </p>
-                  <p className="mt-2.5 md:mt-3 font-editorial-serif text-sm leading-relaxed text-[#4A4741] dark:text-[#B2ADA2]">
+                  <p className="mt-2.5 md:mt-3 font-editorial-serif text-sm leading-relaxed text-[#B2ADA2]">
                     {item.summary}
                   </p>
                 </div>
-                <div className="mt-4 md:mt-5 flex items-baseline justify-between gap-3 font-mono text-[11px] text-[#6E6A61] dark:text-[#8C877C]">
+                <div className="mt-4 md:mt-5 flex items-baseline justify-between gap-3 font-mono text-[11px] text-[#8C877C]">
                   <span className="truncate">{item.sectors.join(' · ')}</span>
-                  {item.keyMetric && (
-                    <span className="font-sans text-sm font-bold text-[#111211] dark:text-[#F2EFE9] shrink-0 tabular-nums">
+                  {item.keyMetric ? (
+                    <span className="font-sans text-sm font-bold text-[#F2EFE9] shrink-0 tabular-nums">
                       {item.keyMetric.value}
                     </span>
-                  )}
+                  ) : item.endDate === 'present' ? (
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#E04F33] shrink-0">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#E04F33]" aria-hidden="true" />
+                      <span>Current</span>
+                    </span>
+                  ) : null}
                 </div>
               </article>
             ))}

@@ -20,6 +20,7 @@ export function Header({ name, sections, onOpenPrint }: HeaderProps) {
   const headerRef = useRef<HTMLElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showHeaderCta, setShowHeaderCta] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeId, setActiveId] = useState<string>('');
 
@@ -66,6 +67,7 @@ export function Header({ name, sections, onOpenPrint }: HeaderProps) {
     const updateScrollState = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
+      setShowHeaderCta(y > 260);
 
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
@@ -163,12 +165,18 @@ export function Header({ name, sections, onOpenPrint }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: Sharp single primary action */}
+        {/* Zone 3: Sharp single primary action (appears once scrolled past hero CTA) */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenPrint}
-            className="inline-flex items-center gap-2 rounded-none bg-[#111211] dark:bg-[#F2EFE9] px-4 py-2 text-xs font-semibold text-[#F4F1EA] dark:text-[#111211] transition-colors hover:bg-[#C83E25] dark:hover:bg-[#E04F33] dark:hover:text-[#F2EFE9] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E04F33]"
+            tabIndex={showHeaderCta ? 0 : -1}
+            aria-hidden={!showHeaderCta}
+            className={`inline-flex items-center gap-2 rounded-none bg-[#F2EFE9] px-4 py-2 text-xs font-semibold text-[#111211] transition-all duration-200 hover:bg-[#E04F33] hover:text-[#F2EFE9] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E04F33] ${
+              showHeaderCta
+                ? 'opacity-100 translate-y-0 pointer-events-auto'
+                : 'opacity-0 -translate-y-1 pointer-events-none'
+            }`}
           >
             <Printer className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Print CV</span>

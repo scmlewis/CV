@@ -87,7 +87,7 @@ export function PrintResumeModal({
       role="dialog"
       aria-modal="true"
       aria-label="Print resume preview"
-      className="fixed inset-0 z-50 flex flex-col bg-slate-900/75 backdrop-blur-xs overflow-hidden"
+      className="fixed inset-0 z-50 flex flex-col bg-[#0A0B0A]/85 backdrop-blur-xs overflow-hidden"
     >
       {/* Controls Header (hidden when printing) */}
       <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#F2EFE9]/15 bg-[#111211] px-4 sm:px-6 py-3 text-[#F2EFE9] shrink-0">
@@ -169,7 +169,7 @@ export function PrintResumeModal({
       <div className="flex-1 overflow-y-auto flex flex-col lg:flex-row">
         {/* Sidebar Options (hidden when printing) */}
         <aside className="no-print w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-[#F2EFE9]/15 bg-[#161715] p-5 text-[#F2EFE9] space-y-4">
-          <p className="text-xs font-semibold text-slate-400">Include on Resume</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] font-medium text-[#8C877C]">Include on Resume</p>
 
           <div className="space-y-2.5 text-xs">
             {activeLens !== 'all' && (
@@ -213,13 +213,13 @@ export function PrintResumeModal({
             )}
           </div>
 
-          <p className="pt-4 border-t border-slate-800 text-[11px] leading-relaxed text-slate-400">
-            In your browser’s print dialog, choose <strong className="text-slate-200">Save as PDF</strong> and paper size <strong className="text-slate-200">A4</strong> for the cleanest layout.
+          <p className="pt-4 border-t border-[#F2EFE9]/12 text-[11px] leading-relaxed text-[#8C877C]">
+            In your browser’s print dialog, choose <strong className="text-[#F2EFE9]">Save as PDF</strong> and paper size <strong className="text-[#F2EFE9]">A4</strong> for the cleanest layout.
           </p>
         </aside>
 
         {/* Live A4 Sheet */}
-        <div className="flex-1 bg-slate-800/70 p-4 sm:p-8 overflow-y-auto flex justify-center items-start">
+        <div className="flex-1 bg-[#1B1C19] p-4 sm:p-8 overflow-y-auto flex justify-center items-start">
           <div
             id="print-resume-root"
             className={`w-full max-w-[210mm] bg-white text-slate-900 shadow-2xl ${
@@ -411,7 +411,7 @@ function ToggleRow({
 }) {
   return (
     <label className="flex items-center justify-between gap-3 cursor-pointer select-none">
-      <span className="text-slate-300">{label}</span>
+      <span className="text-[#D5D0C6]">{label}</span>
       <input
         type="checkbox"
         checked={checked}
