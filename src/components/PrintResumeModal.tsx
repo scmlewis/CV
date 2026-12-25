@@ -1,28 +1,28 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Printer, X } from 'lucide-react';
-import type { CVData, PrintSettings, RoleLens } from '../types/cv';
-import { ROLE_LENSES } from '../data/defaultCv';
-import { matchesLens } from '../utils/cvHelpers';
+import type { CVData, PrintSettings } from '../types/cv';
 
 interface PrintResumeModalProps {
   open: boolean;
   data: CVData;
-  activeLens: RoleLens;
   onClose: () => void;
   onExportMarkdown: () => void;
 }
 
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function PrintResumeModal({
   open,
   data,
-  activeLens,
   onClose,
   onExportMarkdown,
 }: PrintResumeModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [settings, setSettings] = useState<PrintSettings>({
     template: 'editorial',
     density: 'standard',
-    respectActiveLens: activeLens !== 'all',
     showLanguages: true,
     showCertifications: true,
     showCompetencies: true,
@@ -30,13 +30,6 @@ export function PrintResumeModal({
     showLinks: true,
     showAvatar: true,
   });
-
-  useEffect(() => {
-    setSettings((prev) => ({
-      ...prev,
-      respectActiveLens: activeLens !== 'all',
-    }));
-  }, [activeLens]);
 
   useEffect(() => {
     const cleanup = () => {
@@ -49,6 +42,48 @@ export function PrintResumeModal({
     };
   }, []);
 
+  // Lock background scroll, manage focus entry/restore, and trap Tab inside modal
+  useEffect(() => {
+    if (!open) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 0);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const focusables = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+      );
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (e.shiftKey) {
+        if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !dialogRef.current.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      previouslyFocused?.focus?.();
+    };
+  }, [open]);
+
   if (!open) return null;
 
   const handlePrint = () => {
@@ -58,25 +93,12 @@ export function PrintResumeModal({
     }, 60);
   };
 
-  const lensLabel = ROLE_LENSES.find((l) => l.id === activeLens)?.label ?? 'All Focus';
-  const filterLens = settings.respectActiveLens ? activeLens : 'all';
-
-  const summary =
-    data.profile.lensSummaries[filterLens] || data.profile.leadSummary;
-
-  const exps = data.experience.filter(
-    (e) => e.visible && (!settings.respectActiveLens || matchesLens(e.lenses, filterLens))
-  );
+  const summary = data.profile.leadSummary;
+  const exps = data.experience.filter((e) => e.visible);
   const edus = data.education.filter((e) => e.visible);
-  const comps = data.competencies.filter(
-    (c) => c.visible && (!settings.respectActiveLens || matchesLens(c.lenses, filterLens))
-  );
-  const skills = data.skills.filter(
-    (s) => s.visible && (!settings.respectActiveLens || matchesLens(s.lenses, filterLens))
-  );
-  const certs = data.certifications.filter(
-    (c) => c.visible && (!settings.respectActiveLens || matchesLens(c.lenses, filterLens))
-  );
+  const comps = data.competencies.filter((c) => c.visible);
+  const skills = data.skills.filter((s) => s.visible);
+  const certs = data.certifications.filter((c) => c.visible);
   const langs = data.languages.filter((l) => l.visible);
 
   const isCompact = settings.density === 'compact';
@@ -84,15 +106,18 @@ export function PrintResumeModal({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label="Print resume preview"
+      aria-labelledby="print-studio-title"
       className="fixed inset-0 z-50 flex flex-col bg-[#0A0B0A]/85 backdrop-blur-xs overflow-hidden"
     >
       {/* Controls Header (hidden when printing) */}
       <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#F2EFE9]/15 bg-[#111211] px-4 sm:px-6 py-3 text-[#F2EFE9] shrink-0">
         <div className="flex flex-wrap items-center gap-4">
-          <h2 className="text-sm font-bold tracking-[-0.01em]">Print &amp; PDF Studio</h2>
+          <h2 id="print-studio-title" className="text-sm font-bold tracking-[-0.01em]">
+            Print &amp; PDF Studio
+          </h2>
 
           <div className="flex items-center rounded-none bg-[#1B1C19] p-0.5 text-xs border border-[#F2EFE9]/15">
             <button
@@ -141,26 +166,27 @@ export function PrintResumeModal({
           <button
             type="button"
             onClick={onExportMarkdown}
-            className="inline-flex items-center gap-1.5 rounded-none border border-[#F2EFE9]/25 px-3 py-1.5 text-xs font-medium text-[#F2EFE9] hover:bg-[#F2EFE9]/10 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-none border border-[#F2EFE9]/25 px-3 py-1.5 text-xs font-medium text-[#F2EFE9] hover:bg-[#F2EFE9]/10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E04F33]"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Markdown</span>
           </button>
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 rounded-none bg-[#E04F33] px-4 py-1.5 text-xs font-semibold text-[#F2EFE9] hover:bg-[#F05E41] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-none bg-[#E04F33] px-4 py-1.5 text-xs font-semibold text-[#F2EFE9] hover:bg-[#F05E41] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2EFE9]"
           >
-            <Printer className="h-3.5 w-3.5" />
+            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Print / Save PDF</span>
           </button>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Close print preview"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-none text-[#A39E93] hover:bg-[#F2EFE9]/10 hover:text-[#F2EFE9] cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-none text-[#A39E93] hover:bg-[#F2EFE9]/10 hover:text-[#F2EFE9] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E04F33]"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -172,13 +198,6 @@ export function PrintResumeModal({
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] font-medium text-[#8C877C]">Include on Resume</p>
 
           <div className="space-y-2.5 text-xs">
-            {activeLens !== 'all' && (
-              <ToggleRow
-                label={`Filter to "${lensLabel}"`}
-                checked={settings.respectActiveLens}
-                onChange={(v) => setSettings((s) => ({ ...s, respectActiveLens: v }))}
-              />
-            )}
             <ToggleRow
               label="Core competencies"
               checked={settings.showCompetencies}
@@ -219,7 +238,12 @@ export function PrintResumeModal({
         </aside>
 
         {/* Live A4 Sheet */}
-        <div className="flex-1 bg-[#1B1C19] p-4 sm:p-8 overflow-y-auto flex justify-center items-start">
+        <div
+          className="flex-1 bg-[#1B1C19] p-4 sm:p-8 overflow-y-auto flex justify-center items-start"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+        >
           <div
             id="print-resume-root"
             className={`w-full max-w-[210mm] bg-white text-slate-900 shadow-2xl ${

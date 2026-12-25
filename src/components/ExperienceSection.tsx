@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   LayoutGrid,
   List,
   SlidersHorizontal,
 } from 'lucide-react';
 import type { ExperienceItem, ExperienceViewMode } from '../types/cv';
-import { parseMonthValue } from '../utils/cvHelpers';
+import { formatDuration, parseMonthValue } from '../utils/cvHelpers';
 import { StickySectionHeader } from './StickySectionHeader';
 
 interface ExperienceSectionProps {
@@ -17,6 +17,7 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
   const [selectedTimelineId, setSelectedTimelineId] = useState<string | null>(
     experience[0]?.id ?? null
   );
+  const timelineBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const visibleItems = useMemo(
     () => experience.filter((item) => item.visible),
@@ -251,20 +252,39 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
                 </div>
 
                 <div className="divide-y divide-[#111211]/10 dark:divide-[#F2EFE9]/10">
-                  {visibleItems.map((item) => {
+                  {visibleItems.map((item, idx) => {
                     const start = parseMonthValue(item.startDate);
                     const end = parseMonthValue(item.endDate) + 1;
                     const span = Math.max(1, timelineBounds.maxMonth - timelineBounds.minMonth);
                     const leftPct = Math.max(0, ((start - timelineBounds.minMonth) / span) * 100);
                     const widthPct = Math.max(2.5, ((end - start) / span) * 100);
                     const isSelected = activeTimelineItem?.id === item.id;
+                    const duration = formatDuration(item.startDate, item.endDate);
+
+                    const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+                      let nextIdx = -1;
+                      if (e.key === 'ArrowDown') nextIdx = Math.min(visibleItems.length - 1, idx + 1);
+                      else if (e.key === 'ArrowUp') nextIdx = Math.max(0, idx - 1);
+                      else if (e.key === 'Home') nextIdx = 0;
+                      else if (e.key === 'End') nextIdx = visibleItems.length - 1;
+                      if (nextIdx !== -1 && nextIdx !== idx) {
+                        e.preventDefault();
+                        setSelectedTimelineId(visibleItems[nextIdx].id);
+                        timelineBtnRefs.current[nextIdx]?.focus();
+                      }
+                    };
 
                     return (
                       <button
                         key={item.id}
+                        ref={(el) => {
+                          timelineBtnRefs.current[idx] = el;
+                        }}
                         type="button"
+                        aria-pressed={isSelected}
                         onClick={() => setSelectedTimelineId(item.id)}
-                        className={`grid w-full grid-cols-12 items-center py-3 text-left transition-colors cursor-pointer ${
+                        onKeyDown={handleKeyDown}
+                        className={`grid w-full grid-cols-12 items-center py-3 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E04F33] ${
                           isSelected
                             ? 'bg-[#111211]/[0.05] dark:bg-[#F2EFE9]/[0.05]'
                             : 'hover:bg-[#111211]/[0.03] dark:hover:bg-[#F2EFE9]/[0.03]'
@@ -275,7 +295,7 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
                             {item.company}
                           </p>
                           <p className="font-mono text-[10px] text-[#6E6A61] dark:text-[#8C877C] truncate tabular-nums">
-                            {item.startDate.slice(0, 4)}
+                            {item.startDate.slice(0, 4)} · {duration}
                           </p>
                         </div>
                         <div className="col-span-9 relative h-6">
@@ -298,7 +318,7 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
                                 ? 'bg-[#C83E25] dark:bg-[#E04F33]'
                                 : 'bg-[#111211]/70 dark:bg-[#F2EFE9]/55'
                             }`}
-                            title={`${item.company}: ${item.dateLabel}`}
+                            title={`${item.company}: ${item.dateLabel} (${duration})`}
                           />
                         </div>
                       </button>
@@ -312,7 +332,7 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
               <div className="pt-5 md:pt-6 border-t-2 border-[#111211] dark:border-[#F2EFE9] grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6 animate-fade-up">
                 <div className="md:col-span-4 space-y-1.5">
                   <p className="font-mono text-xs text-[#C83E25] dark:text-[#E04F33] tabular-nums">
-                    {activeTimelineItem.dateLabel}
+                    {activeTimelineItem.dateLabel} · {formatDuration(activeTimelineItem.startDate, activeTimelineItem.endDate)}
                   </p>
                   <h3 className="font-display-grotesk text-xl md:text-2xl font-bold tracking-[-0.03em] text-[#111211] dark:text-[#F2EFE9]">
                     {activeTimelineItem.company}

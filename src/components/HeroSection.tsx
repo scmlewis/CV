@@ -2,7 +2,7 @@ import { useState } from 'react';
 import {
   ArrowUpRight,
   Check,
-  Download,
+  Copy,
   Github,
   Linkedin,
   Mail,
@@ -15,7 +15,6 @@ interface HeroSectionProps {
   profile: ProfileData;
   companies: string[];
   onOpenPrint: () => void;
-  onExportMarkdown: () => void;
   onCopyEmail: () => void;
   emailCopied: boolean;
 }
@@ -24,7 +23,6 @@ export function HeroSection({
   profile,
   companies,
   onOpenPrint,
-  onExportMarkdown,
   onCopyEmail,
   emailCopied,
 }: HeroSectionProps) {
@@ -129,28 +127,25 @@ export function HeroSection({
 
             <button
               type="button"
-              onClick={onExportMarkdown}
-              className="inline-flex items-center gap-1.5 border border-[#111211]/25 dark:border-[#F2EFE9]/25 px-3.5 py-2.5 text-xs font-medium text-[#111211] dark:text-[#F2EFE9] transition-colors hover:border-[#C83E25] hover:text-[#C83E25] dark:hover:border-[#E04F33] dark:hover:text-[#E04F33] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Markdown</span>
-            </button>
-
-            <button
-              type="button"
               onClick={onCopyEmail}
-              aria-label={emailCopied ? 'Email address copied' : 'Copy email address'}
+              aria-label={emailCopied ? 'Email address copied' : `Copy ${profile.email}`}
               title={emailCopied ? 'Email address copied' : 'Copy email address'}
-              className={`inline-flex h-[34px] w-[34px] items-center justify-center border transition-colors shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-2 border px-3.5 py-2.5 font-mono text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E04F33] ${
                 emailCopied
                   ? 'border-[#C83E25] dark:border-[#E04F33] text-[#C83E25] dark:text-[#E04F33]'
                   : 'border-[#111211]/25 dark:border-[#F2EFE9]/25 text-[#111211] dark:text-[#F2EFE9] hover:border-[#C83E25] hover:text-[#C83E25] dark:hover:border-[#E04F33] dark:hover:text-[#E04F33]'
               }`}
             >
               {emailCopied ? (
-                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <>
+                  <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Copied</span>
+                </>
               ) : (
-                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                <>
+                  <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{profile.email}</span>
+                </>
               )}
             </button>
           </div>

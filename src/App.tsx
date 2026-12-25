@@ -58,7 +58,7 @@ export default function App() {
   };
 
   const handleExportMarkdown = () => {
-    const md = generateMarkdownCV(cvData, 'all', false);
+    const md = generateMarkdownCV(cvData);
     triggerFileDownload('lewis-so-cv.md', md, 'text/markdown;charset=utf-8');
     showToast('Downloaded Markdown CV.');
   };
@@ -139,7 +139,6 @@ export default function App() {
             profile={cvData.profile}
             companies={companies}
             onOpenPrint={() => setPrintOpen(true)}
-            onExportMarkdown={handleExportMarkdown}
             onCopyEmail={handleCopyEmail}
             emailCopied={emailCopied}
           />
@@ -160,7 +159,6 @@ export default function App() {
       <PrintResumeModal
         open={printOpen}
         data={cvData}
-        activeLens="all"
         onClose={() => setPrintOpen(false)}
         onExportMarkdown={handleExportMarkdown}
       />

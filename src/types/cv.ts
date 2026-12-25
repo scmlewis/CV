@@ -1,15 +1,6 @@
-export type RoleLens = 'all' | 'insights' | 'analytics' | 'research' | 'finance';
-
 export type ExperienceViewMode = 'editorial' | 'compact' | 'timeline';
 
 export type SectionKey = 'about' | 'experience' | 'education' | 'skills' | 'certifications';
-
-export interface RoleLensOption {
-  id: RoleLens;
-  label: string;
-  shortLabel: string;
-  description: string;
-}
 
 export interface ExperienceMetric {
   label: string;
@@ -27,7 +18,6 @@ export interface ExperienceItem {
   summary: string;
   highlights: string[];
   sectors: string[];
-  lenses: Exclude<RoleLens, 'all'>[];
   keyMetric?: ExperienceMetric;
   visible: boolean;
 }
@@ -40,7 +30,6 @@ export interface EducationItem {
   grade: string;
   focus: string;
   details: string[];
-  lenses: Exclude<RoleLens, 'all'>[];
   visible: boolean;
 }
 
@@ -48,7 +37,6 @@ export interface SkillGroup {
   id: string;
   category: string;
   items: string[];
-  lenses: Exclude<RoleLens, 'all'>[];
   visible: boolean;
 }
 
@@ -57,14 +45,12 @@ export interface CertificationItem {
   name: string;
   issuer: string;
   credentialGroup: 'analytics' | 'research' | 'executive' | 'insurance';
-  lenses: Exclude<RoleLens, 'all'>[];
   visible: boolean;
 }
 
 export interface CompetencyItem {
   id: string;
   name: string;
-  lenses: Exclude<RoleLens, 'all'>[];
   visible: boolean;
 }
 
@@ -88,7 +74,6 @@ export interface ProfileData {
   githubLabel: string;
   leadSummary: string;
   extendedBio: string;
-  lensSummaries: Record<RoleLens, string>;
   avatarDataUrl: string | null;
 }
 
@@ -112,7 +97,6 @@ export interface CVData {
 export interface PrintSettings {
   template: 'editorial' | 'swiss';
   density: 'standard' | 'compact';
-  respectActiveLens: boolean;
   showLanguages: boolean;
   showCertifications: boolean;
   showCompetencies: boolean;

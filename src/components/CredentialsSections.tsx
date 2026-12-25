@@ -337,7 +337,7 @@ export function ContactFooter({
                 {profile.name}
               </h2>
               <p className="font-editorial-serif text-[15px] md:text-base leading-relaxed text-[#B2ADA2] max-w-lg">
-                Based in {profile.location}. Open to full-time opportunities in Customer Insights, Business Intelligence, Voice of Customer, and Market Research.
+                Based in {profile.location}. Open to full-time opportunities in Customer Experience (CX), Customer Insights, Business Intelligence, Voice of Customer, and Market Research.
               </p>
             </div>
 
@@ -355,9 +355,9 @@ export function ContactFooter({
               <button
                 type="button"
                 onClick={onCopyEmail}
-                aria-label={emailCopied ? 'Email address copied' : 'Copy email address'}
+                aria-label={emailCopied ? 'Email address copied' : `Copy ${profile.email}`}
                 title={emailCopied ? 'Email address copied' : 'Copy email address'}
-                className={`inline-flex items-center justify-center gap-1.5 border px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1.5 border px-3.5 py-2.5 font-mono text-xs font-medium transition-colors cursor-pointer ${
                   emailCopied
                     ? 'border-[#C83E25] dark:border-[#E04F33] text-[#C83E25] dark:text-[#E04F33]'
                     : 'border-[#111211]/25 dark:border-[#F2EFE9]/25 text-[#111211] dark:text-[#F2EFE9] hover:border-[#C83E25] hover:text-[#C83E25] dark:hover:border-[#E04F33] dark:hover:text-[#E04F33]'
@@ -371,7 +371,8 @@ export function ContactFooter({
                 ) : (
                   <>
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copy</span>
+                    <span className="hidden sm:inline">{profile.email}</span>
+                    <span className="sm:hidden">Copy</span>
                   </>
                 )}
               </button>

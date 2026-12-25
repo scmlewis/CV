@@ -1,42 +1,9 @@
-import type { CVData, RoleLensOption } from '../types/cv';
+import type { CVData } from '../types/cv';
 import heroEditorialDesk from '../assets/images/hero_editorial_desk_1798028589368.jpg';
 import hongKongArchitecture from '../assets/images/hong_kong_architecture_1798028586996.jpg';
 
 export const HERO_IMAGE_PATH = heroEditorialDesk;
 export const ARCHITECTURE_IMAGE_PATH = hongKongArchitecture;
-
-export const ROLE_LENSES: RoleLensOption[] = [
-  {
-    id: 'all',
-    label: 'All Focus',
-    shortLabel: 'All',
-    description: 'Complete profile spanning customer insights, market research, business intelligence, and financial services.',
-  },
-  {
-    id: 'insights',
-    label: 'Customer Insights & CX',
-    shortLabel: 'Insights & CX',
-    description: 'Emphasizes Voice of Customer, CSAT/NPS tracking, social listening, and cross-functional stakeholder alignment.',
-  },
-  {
-    id: 'analytics',
-    label: 'Analytics & BI',
-    shortLabel: 'Analytics & BI',
-    description: 'Prioritizes Python, SQL, Power BI, automated ETL specifications, predictive modelling, and generative AI workflows.',
-  },
-  {
-    id: 'research',
-    label: 'Market Research',
-    shortLabel: 'Research',
-    description: 'Spotlights multi-market quantitative studies, brand health tracking, U&A research, and large-scale public surveys.',
-  },
-  {
-    id: 'finance',
-    label: 'Insurance & Financial',
-    shortLabel: 'Finance',
-    description: 'Highlights insurance sector experience at AIA and Prudential, regional governance, LOMA credentials, and client work.',
-  },
-];
 
 export const DEFAULT_CV_DATA: CVData = {
   profile: {
@@ -57,20 +24,9 @@ export const DEFAULT_CV_DATA: CVData = {
     githubUrl: 'https://github.com/scmlewis',
     githubLabel: 'github.com/scmlewis',
     leadSummary:
-      'A Customer Insights & Analytics professional transforming consumer data into strategic business outcomes across the insurance, FMCG, and retail sectors. Certified Analytics and Insights Professional (CAIP, Canada), pairing technical depth in Python, SQL, and Power BI with clear data storytelling and executive stakeholder engagement.',
+      'A Customer Experience (CX), Insights & Analytics professional transforming consumer data into strategic business outcomes across the insurance, FMCG, and retail sectors. Certified Analytics and Insights Professional (CAIP, Canada), pairing technical depth in Python, SQL, and Power BI with clear data storytelling and executive stakeholder engagement.',
     extendedBio:
       'MSc in Business Analytics from HKUST (CGA 3.83) and First Class Honours in Sociology from CUHK. Bridges rigorous quantitative and qualitative research methodology with modern analytics—from predictive modelling and machine learning to generative AI—to guide evidence-based strategy and long-term planning.',
-    lensSummaries: {
-      all: 'A Customer Insights & Analytics professional transforming consumer data into strategic business outcomes across the insurance, FMCG, and retail sectors. Certified Analytics and Insights Professional (CAIP, Canada), pairing technical depth in Python, SQL, and Power BI with clear data storytelling and executive stakeholder engagement.',
-      insights:
-        'Customer experience and Voice of Customer leader experienced in running multi-unit VoC programs reaching 5,000+ monthly participants, translating CSAT/NPS signals and 50K+ monthly social mentions into executive action plans and measurable operational improvements.',
-      analytics:
-        'Analytics and BI strategist holding an MSc in Business Analytics from HKUST (CGA 3.83) and Microsoft Power BI (PL-300) certification. Experienced in specifying automated ETL pipelines, designing executive dashboards, and applying Python, SQL, NLP, and generative AI to real business problems.',
-      research:
-        'Full-cycle market researcher (CAIP Canada) with 8+ years spanning multi-market programs across 15+ markets, brand trackers, U&A studies, and large-scale government surveys of 30K+ responses across Hong Kong and regional markets.',
-      finance:
-        'Insurance and financial services insights practitioner with recent leadership roles at AIA and Prudential alongside financial services client projects at Engine International. Combines LOMA credentials with hands-on governance of regional trackers and brand wellbeing indices.',
-    },
     avatarDataUrl: null,
   },
   experience: [
@@ -91,7 +47,6 @@ export const DEFAULT_CV_DATA: CVData = {
         'Strengthen CX KPI governance and partner with stakeholders to track improvement outcomes.',
       ],
       sectors: ['Telecom', 'Customer Experience'],
-      lenses: ['insights', 'analytics'],
       visible: true,
     },
     {
@@ -111,7 +66,6 @@ export const DEFAULT_CV_DATA: CVData = {
         'Delivered monthly findings to management and drove execution of improvement actions.',
       ],
       sectors: ['Insurance', 'Financial Services'],
-      lenses: ['insights', 'analytics', 'finance'],
       keyMetric: { value: '5,000+', label: 'monthly VoC participants' },
       visible: true,
     },
@@ -132,7 +86,6 @@ export const DEFAULT_CV_DATA: CVData = {
         'Liaised with local and regional stakeholders, gatekeeping deliverable quality against evolving needs.',
       ],
       sectors: ['Insurance', 'Financial Services'],
-      lenses: ['insights', 'research', 'finance'],
       keyMetric: { value: '95%+', label: 'on-time vendor delivery' },
       visible: true,
     },
@@ -153,7 +106,6 @@ export const DEFAULT_CV_DATA: CVData = {
         'Managed departmental budgets and costs.',
       ],
       sectors: ['FMCG'],
-      lenses: ['insights'],
       keyMetric: { value: '5+', label: 'FMCG client pipelines built' },
       visible: true,
     },
@@ -174,7 +126,6 @@ export const DEFAULT_CV_DATA: CVData = {
         'Served clients across property and TV broadcast industries.',
       ],
       sectors: ['Property', 'Media & Broadcast', 'Social Listening'],
-      lenses: ['insights', 'analytics', 'research'],
       keyMetric: { value: '50K+', label: 'monthly mentions per client' },
       visible: true,
     },
@@ -195,7 +146,6 @@ export const DEFAULT_CV_DATA: CVData = {
         'Coordinated internal and external resources across the full project cycle.',
       ],
       sectors: ['Financial Services', 'Retail'],
-      lenses: ['research', 'finance', 'insights'],
       keyMetric: { value: '15+', label: 'international markets' },
       visible: true,
     },
@@ -216,7 +166,6 @@ export const DEFAULT_CV_DATA: CVData = {
         'Served FMCG, retail, telecom, hospitality, and property industries.',
       ],
       sectors: ['FMCG', 'Retail', 'Telecom', 'Hospitality', 'Property'],
-      lenses: ['research', 'insights'],
       keyMetric: { value: '5', label: 'core industry verticals' },
       visible: true,
     },
@@ -236,7 +185,6 @@ export const DEFAULT_CV_DATA: CVData = {
         'Facilitated mega-sized projects of 30K+ responses for institutions such as HKTB and HKTDC.',
       ],
       sectors: ['Government & Public Sector'],
-      lenses: ['research', 'analytics'],
       keyMetric: { value: '30K+', label: 'survey responses managed' },
       visible: true,
     },
@@ -252,7 +200,6 @@ export const DEFAULT_CV_DATA: CVData = {
         'Hands-on with Python, Power BI, Tableau, and Google Analytics for real-world business applications.',
         'Developed practical capabilities across applied statistics, machine learning, and data visualization.',
       ],
-      lenses: ['analytics', 'insights', 'finance'],
       visible: true,
     },
     {
@@ -265,58 +212,52 @@ export const DEFAULT_CV_DATA: CVData = {
         'Acquired competencies in both quantitative and qualitative research methods.',
         "Recognized on the Dean's List and awarded Shaw College's Certificate of Academic Merit.",
       ],
-      lenses: ['research', 'insights'],
       visible: true,
     },
   ],
   competencies: [
-    { id: 'cmp-1', name: 'Business Intelligence', lenses: ['analytics', 'finance'], visible: true },
-    { id: 'cmp-2', name: 'Voice of Customer Strategy', lenses: ['insights', 'finance'], visible: true },
-    { id: 'cmp-3', name: 'Consumer Insights', lenses: ['insights', 'research'], visible: true },
-    { id: 'cmp-4', name: 'Market Research', lenses: ['research'], visible: true },
-    { id: 'cmp-5', name: 'Predictive Analytics', lenses: ['analytics'], visible: true },
-    { id: 'cmp-6', name: 'Data Analysis', lenses: ['analytics', 'research'], visible: true },
-    { id: 'cmp-7', name: 'Data Visualization', lenses: ['analytics', 'insights'], visible: true },
-    { id: 'cmp-8', name: 'Customer Strategy', lenses: ['insights', 'finance'], visible: true },
-    { id: 'cmp-9', name: 'Cross-functional Leadership', lenses: ['insights', 'finance'], visible: true },
-    { id: 'cmp-10', name: 'Stakeholder Engagement', lenses: ['insights', 'finance', 'research'], visible: true },
-    { id: 'cmp-11', name: 'Project Management', lenses: ['research', 'insights'], visible: true },
-    { id: 'cmp-12', name: 'Vendor Management', lenses: ['research', 'finance'], visible: true },
+    { id: 'cmp-1', name: 'Business Intelligence', visible: true },
+    { id: 'cmp-2', name: 'Voice of Customer Strategy', visible: true },
+    { id: 'cmp-3', name: 'Consumer Insights', visible: true },
+    { id: 'cmp-4', name: 'Market Research', visible: true },
+    { id: 'cmp-5', name: 'Predictive Analytics', visible: true },
+    { id: 'cmp-6', name: 'Data Analysis', visible: true },
+    { id: 'cmp-7', name: 'Data Visualization', visible: true },
+    { id: 'cmp-8', name: 'Customer Strategy', visible: true },
+    { id: 'cmp-9', name: 'Cross-functional Leadership', visible: true },
+    { id: 'cmp-10', name: 'Stakeholder Engagement', visible: true },
+    { id: 'cmp-11', name: 'Project Management', visible: true },
+    { id: 'cmp-12', name: 'Vendor Management', visible: true },
   ],
   skills: [
     {
       id: 'sk-analytics',
       category: 'Analytics & Programming',
       items: ['Python', 'SQL', 'R', 'SPSS Statistics', 'Excel (Power Query, Solver)'],
-      lenses: ['analytics', 'research', 'finance'],
       visible: true,
     },
     {
       id: 'sk-bi',
       category: 'Data Visualization & BI',
       items: ['Power BI', 'Tableau'],
-      lenses: ['analytics', 'insights', 'finance'],
       visible: true,
     },
     {
       id: 'sk-research',
       category: 'Research Tools & Platforms',
       items: ['Qualtrics', 'SurveyMonkey', 'Confirmit', 'Brandwatch', 'Sprinklr'],
-      lenses: ['research', 'insights'],
       visible: true,
     },
     {
       id: 'sk-ai',
       category: 'AI & Automation',
       items: ['Prompt Engineering', 'NLP Sentiment Analysis', 'Survey Design Automation'],
-      lenses: ['analytics', 'insights'],
       visible: true,
     },
     {
       id: 'sk-pm',
       category: 'Project Management',
       items: ['Jira'],
-      lenses: ['insights', 'analytics', 'finance'],
       visible: true,
     },
   ],
@@ -326,7 +267,6 @@ export const DEFAULT_CV_DATA: CVData = {
       name: 'Certified Analytics and Insights Professionals',
       issuer: 'CAIP Canada',
       credentialGroup: 'research',
-      lenses: ['research', 'insights', 'analytics'],
       visible: true,
     },
     {
@@ -334,7 +274,6 @@ export const DEFAULT_CV_DATA: CVData = {
       name: 'Google Data Analytics Professional Certificate',
       issuer: 'Google',
       credentialGroup: 'analytics',
-      lenses: ['analytics'],
       visible: true,
     },
     {
@@ -342,7 +281,6 @@ export const DEFAULT_CV_DATA: CVData = {
       name: 'Google AI Professional Certificate',
       issuer: 'Google',
       credentialGroup: 'analytics',
-      lenses: ['analytics', 'insights'],
       visible: true,
     },
     {
@@ -350,7 +288,6 @@ export const DEFAULT_CV_DATA: CVData = {
       name: 'Microsoft Certified: Power BI Data Analyst Associate (PL-300)',
       issuer: 'Microsoft',
       credentialGroup: 'analytics',
-      lenses: ['analytics', 'finance'],
       visible: true,
     },
     {
@@ -358,7 +295,6 @@ export const DEFAULT_CV_DATA: CVData = {
       name: 'Microsoft Certified: Analyzing Data with Excel (20779)',
       issuer: 'Microsoft',
       credentialGroup: 'analytics',
-      lenses: ['analytics', 'finance'],
       visible: true,
     },
     {
@@ -366,7 +302,6 @@ export const DEFAULT_CV_DATA: CVData = {
       name: 'Data Science and Machine Learning: Making Data-Driven Decisions',
       issuer: 'Massachusetts Institute of Technology',
       credentialGroup: 'executive',
-      lenses: ['analytics'],
       visible: true,
     },
     {
@@ -374,7 +309,6 @@ export const DEFAULT_CV_DATA: CVData = {
       name: 'Principles of Market Research',
       issuer: 'The University of Georgia',
       credentialGroup: 'research',
-      lenses: ['research'],
       visible: true,
     },
     {
@@ -382,7 +316,6 @@ export const DEFAULT_CV_DATA: CVData = {
       name: 'FLMI Fellow Level 1 & Customer Experience Essentials',
       issuer: 'Life Office Management Association (LOMA)',
       credentialGroup: 'insurance',
-      lenses: ['finance', 'insights'],
       visible: true,
     },
     {
@@ -390,7 +323,6 @@ export const DEFAULT_CV_DATA: CVData = {
       name: 'Business Analytics: Decision Making Using Data',
       issuer: 'Cambridge Judge Business School',
       credentialGroup: 'executive',
-      lenses: ['analytics', 'finance', 'insights'],
       visible: true,
     },
   ],
